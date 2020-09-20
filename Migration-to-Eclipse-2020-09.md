@@ -91,7 +91,7 @@ b8bd16cf36 Restart recovery after skipping Javadoc
 272ceb33cb Ignore Javadoc during recovery
 6ee7a01a5d Parsing the formal lines as boolean expressions
 c551986969 Removed new scanner state variable
-d022c454cd s4jie2 test suite
+d022c454cd s4jie2 test suite -> 5df7dff2e9
 7e40eeb156 Add a script for generating the parser -> skipped; was merged into master
 df199a2933 Scanner scans Javadoc formal lines -> f9121f1701
 ```
