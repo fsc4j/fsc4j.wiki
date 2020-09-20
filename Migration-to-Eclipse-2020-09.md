@@ -93,6 +93,6 @@ b8bd16cf36 Restart recovery after skipping Javadoc
 c551986969 Removed new scanner state variable
 d022c454cd s4jie2 test suite
 7e40eeb156 Add a script for generating the parser
-df199a2933 Scanner scans Javadoc formal lines
+df199a2933 f9121f1701 Scanner scans Javadoc formal lines
 ```
 If two commit hashes are shown, the first one is the 2020-09 commit, and the second one is the 2019-12 commit.
