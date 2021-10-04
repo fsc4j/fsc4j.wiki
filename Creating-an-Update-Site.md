@@ -7,16 +7,8 @@ To create an update site:
 
 Note: when rebuilding the update site, be sure to first remove the existing build outputs (`artifacts.jar`, `content.jar`, `features/`, `plugins/`); if you do not, the new outputs will be *added* to the existing ones.
 
-To upload to Bintray, first create a new version of the `org.eclipse.jdt_fsc4j` and `org.eclipse.jdt.core_fsc4j` packages in the Bintray UI and then:
-```
-BINTRAY_USERNAME=<your username>
-BINTRAY_API_KEY=<Copy/paste key from BinTray -> Edit Profile -> API Key>
-FSC4J_VERSION=0_3_0
-PLUGIN_QUALIFIER=202009202242
-PLUGIN_PATH=plugins/org.eclipse.jdt.core_3.23.0.vfsc4j_${FSC4J_VERSION}-${PLUGIN_QUALIFIER}.jar
-FEATURE_PATH=features/org.eclipse.jdt_3.18.500.vfsc4j_$FSC4J_VERSION.jar
-curl -T $PLUGIN_PATH -u$BINTRAY_USERNAME:$BINTRAY_API_KEY https://api.bintray.com/content/fsc4j/fsc4j/org.eclipse.jdt.core_fsc4j/$FSC4J_VERSION/$PLUGIN_PATH
-curl -T $FEATURE_PATH -u$BINTRAY_USERNAME:$BINTRAY_API_KEY https://api.bintray.com/content/fsc4j/fsc4j/org.eclipse.jdt_fsc4j/$FSC4J_VERSION/$FEATURE_PATH
-curl -T artifacts.jar -u$BINTRAY_USERNAME:$BINTRAY_API_KEY https://api.bintray.com/content/fsc4j/fsc4j/artifacts.jar
-curl -T content.jar -u$BINTRAY_USERNAME:$BINTRAY_API_KEY https://api.bintray.com/content/fsc4j/fsc4j/content.jar
-```
+## Troubleshooting
+
+If you get errors when migrating FSC4J to a new Eclipse version, first check carefully that you did not accidentally skip any commits.
+
+If you get a `logs.zip` file in the update site project, this means that the build failed. Open the zip to see the error message. If it complains about the compliance Java version being different from the target Java version, set JDK 11 as the default JRE in Eclipse -> Java -> Installed JREs, create a new workspace, import the plugin and feature projects into it, create a new update site project, and build it. It should now work.
